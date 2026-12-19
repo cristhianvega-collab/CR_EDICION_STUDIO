@@ -1,0 +1,38 @@
+CR_EDICIÒN STUDIO 7.0.0 — LISTA ANTES DE ABRIR AL PÚBLICO
+========================================================
+
+A. REPOSITORIO Y WEB
+[ ] Crear en GitHub el repositorio público vacío cristhianvega-collab/CR_EDICION_STUDIO.
+[ ] Subir el paquete de código fuente completo; comprobar que .env no existe y no se suben claves ni material privado.
+[ ] Configurar Pages con GitHub Actions y revisar los workflows en GitHub.
+[ ] Habilitar protección de main: revisión obligatoria, impedir force-push y exigir validaciones.
+[ ] Definir licencia y titularidad del código, marcas, iconos y recursos.
+[ ] Crear el tag v7.0.0 y revisar el ZIP generado antes de publicarlo.
+
+B. BACKEND Y SEGURIDAD
+[ ] Desplegar la API y FFmpeg en infraestructura compatible con Docker Compose, con HTTPS y dominio propio.
+[ ] Configurar APP_PUBLIC_ORIGIN y ALLOWED_ORIGINS con el dominio real de la web.
+[ ] Configurar una clave de servicio/proyecto OpenAI como secreto del servidor; nunca en el frontend ni en GitHub.
+[ ] Mantener AI_ENABLED=false hasta instalar autenticación de usuario, CAPTCHA/anti-bot y cuotas persistentes por usuario.
+[ ] Añadir limitación persistente y compartida para todas las réplicas; los límites incluidos hoy se guardan en memoria.
+[ ] Configurar presupuesto máximo, alertas y medición del gasto de proveedor.
+[ ] Configurar logs sin prompts, medios ni transcripciones, retención mínima y respuesta a incidentes.
+[ ] Activar backups, actualización de imágenes, escaneo de dependencias y gestión de vulnerabilidades.
+[ ] Ejecutar pruebas de penetración, revisión manual y prueba de carga en el host de destino.
+[ ] Repetir el test Nginx de bloqueo de .env, backend, scripts y documentación interna en el contenedor desplegado.
+
+C. CALIDAD Y CAPACIDAD
+[ ] Probar la UI conectada al backend real, incluyendo consentimiento, errores, timeouts y plan revisado.
+[ ] Probar H.264 + AAC con archivos MP4/WebM de múltiples fuentes y confirmar reproducción en navegadores y móviles objetivo.
+[ ] Probar exportaciones largas y cercanas a límites de tamaño/duración en equipos modestos.
+[ ] Incorporar render por segmentos o streaming a disco para exportaciones largas.
+[ ] Implementar subtítulos con marcas de tiempo y revisar exactitud en español y varios acentos.
+[ ] Validar análisis de escenas con un conjunto diverso de vídeos y evaluación manual de precisión.
+[ ] Añadir métricas de rendimiento sin capturar contenido multimedia privado.
+
+D. POLÍTICAS Y SOPORTE
+[ ] Revisar aviso de privacidad, términos de uso, derechos del contenido y política de eliminación/retención.
+[ ] Definir soporte, reporte de seguridad y canal de contacto.
+[ ] Probar instalación PWA, actualizaciones y descarga de Releases desde una cuenta sin permisos de desarrollador.
+
+No activar IA abierta al público mientras sigan sin resolver los controles de la sección B. GitHub Pages publica la interfaz, no el backend ni FFmpeg.

@@ -1,0 +1,20 @@
+CR_EDICIÒN STUDIO 7.0.0 — PUBLICACIÓN Y ACTUALIZACIONES
+
+REPOSITORIO
+Crea manualmente el repositorio vacío cristhianvega-collab/CR_EDICION_STUDIO en GitHub. La conexión de GitHub usada por este entorno puede trabajar con repositorios existentes, crear/actualizar archivos y commits, pero no expone una operación de creación de repositorio.
+
+PÁGINA WEB
+Sube la carpeta completa a main. Activa GitHub Pages con GitHub Actions. La URL esperada es https://cristhianvega-collab.github.io/CR_EDICION_STUDIO/. El workflow valida y publica solo el frontend estático.
+
+DESCARGA RELEASE
+Crea un tag v7.0.0 y publícalo. El workflow de Release adjuntará CR_EDICION_STUDIO.zip.
+
+BACKEND IA + MP4
+GitHub Pages no aloja este backend. Despliega docker-compose en una máquina/servicio compatible, instala certificado HTTPS, configura variables .env y deja AI_ENABLED=false hasta completar auth, cuotas y seguridad de producción. Luego activa la IA con clave API solo como secreto de servidor.
+
+ACTUALIZAR
+1. Cambia versión en index.html, version.json, manifest.webmanifest y service-worker.js.
+2. Actualiza CHANGELOG.md y pruebas.
+3. Ejecuta validate_release.py, security_audit.py y test_backend_smoke.py.
+4. Revisa CodeQL/Dependabot y prueba la aplicación en varios navegadores.
+5. Sube el commit. Crea el tag semántico vX.Y.Z para producir Release.

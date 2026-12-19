@@ -1,0 +1,19 @@
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Runtime / temporary files
+node_modules/
+server/tmp/
+server/logs/
+*.log
+.DS_Store
+Thumbs.db
+
+# Generated archives and temporary test outputs
+CR_EDICION_STUDIO*.zip
+site/
+coverage/

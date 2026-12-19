@@ -1,0 +1,13 @@
+PUBLICAR CR_EDICIÒN STUDIO 7.0.0
+
+1. En GitHub crea un repositorio público vacío llamado CR_EDICION_STUDIO bajo la cuenta cristhianvega-collab. No inicialices README, .gitignore ni licencia.
+2. Sube la raíz completa de este paquete de repositorio, incluida la carpeta oculta .github.
+3. En Settings → Pages, selecciona GitHub Actions.
+4. El workflow de validación y seguridad se ejecuta al hacer push. Resuelve todos los fallos.
+5. El workflow de Pages prepara el frontend estático y lo publica. URL esperada: https://cristhianvega-collab.github.io/CR_EDICION_STUDIO/
+6. Para generar la descarga pública, crea el tag v7.0.0. El workflow de Release adjunta CR_EDICION_STUDIO.zip.
+
+IMPORTANTE
+GitHub Pages no ejecuta Node.js, OpenAI ni FFmpeg. Publica la interfaz solamente. Para IA remota y MP4 H.264/AAC, despliega el backend con Docker en un servicio que admita Node 22 y FFmpeg, con HTTPS. Configura ALLOWED_ORIGINS con el origen exacto de Pages y escribe la dirección del API en el panel del copiloto.
+
+No subas .env, claves, archivos personales, bases de datos ni videos. Antes de habilitar IA pública añade autenticación, CAPTCHA/anti-bot, cuotas persistentes y monitor de costes.

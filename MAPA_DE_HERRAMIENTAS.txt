@@ -1,0 +1,25 @@
+CR_EDICIÒN STUDIO 7.0.0 — MAPA DE HERRAMIENTAS
+
+EDITOR
+Medios: importación local de imágenes, video y audio.
+Títulos: plantillas y texto editable.
+Efectos: presets visuales.
+Transiciones: entradas y salidas de clips.
+Copiloto local: montaje, diagnóstico, cambio visual experimental y mezcla inteligente.
+CR Copiloto IA avanzada: plan JSON con modelo real opcional, revisión antes de aplicar, analizador visual muestreado, transcripción de archivo elegido y memoria local de preferencias aprobadas.
+Audio: pistas, volumen y fundidos.
+Color: presets y controles de imagen.
+Movimiento: animaciones disponibles en los clips.
+Vista previa: monitor y reproducción.
+Línea de tiempo: pistas y recorte.
+Proyecto: guardar y volver a vincular medios.
+Exportar: grabación en navegador; conversión remota opcional H.264 + AAC.
+
+SERVIDOR OPCIONAL
+Node 22: API y llamadas al modelo.
+OpenAI Responses: edición en texto y salida estructurada.
+Vision: analiza hasta 8 fotogramas reducidos.
+Transcription: texto transcrito, sin subtítulos temporizados en esta release.
+FFmpeg/ffprobe: conversión MP4 y verificación de códecs.
+Nginx: proxy, CSP, límites de solicitudes y archivos estáticos.
+CodeQL/Dependabot: análisis y actualización de acciones/imagen Docker.

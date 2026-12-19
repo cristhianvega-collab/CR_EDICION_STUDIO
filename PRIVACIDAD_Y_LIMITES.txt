@@ -1,0 +1,27 @@
+CR_EDICIÒN STUDIO 7.0.0 — PRIVACIDAD Y LÍMITES
+
+MODO LOCAL
+- Los medios importados y la edición normal permanecen en el navegador.
+- El proyecto JSON guarda clips, ajustes y referencias, no incrusta todos los archivos de origen. Conserva los originales y vuelve a vincularlos al cambiar de equipo.
+- La memoria de preferencias se guarda en localStorage. El usuario puede borrarla desde el panel del copiloto.
+
+IA REAL OPCIONAL
+- La IA remota está desactivada por defecto en el backend de ejemplo (AI_ENABLED=false).
+- Al solicitar un plan, se envían la instrucción, resumen de la línea de tiempo y hasta cinco preferencias locales aprobadas.
+- Al analizar escenas, se envían hasta ocho fotogramas reducidos 480×270, no el video entero.
+- Al transcribir, se envía al proveedor el archivo escogido completo (máximo 24 MiB). El resultado no tiene marcas de tiempo palabra a palabra.
+- Las claves API solo viven en el servidor. No se añaden a HTML, scripts públicos, versión.json ni commits.
+- El usuario ve el plan estructurado antes de aplicarlo.
+- El modelo no se reentrena. El sistema recuerda ejemplos aceptados/aplicados en el navegador y recupera preferencias por palabras similares.
+
+CONVERSIÓN MP4 H.264 + AAC
+- El render principal se hace en el navegador; el archivo final puede enviarse al backend únicamente tras activar la casilla en Exportar.
+- El backend usa FFmpeg y ffprobe, crea H.264/yuv420p + AAC/48 kHz y verifica los códecs. Si el origen no contiene audio, añade una pista AAC silenciosa.
+- El archivo temporal se elimina cuando termina o falla la petición. El administrador debe proteger los logs y el almacenamiento temporal.
+
+LIMITACIONES
+- El analizador visual solo evalúa fotogramas muestreados; no equivale a inspeccionar todos los frames ni a comprender la banda sonora.
+- La transcripción no crea subtítulos sincronizados en esta versión.
+- El render del navegador es en tiempo real y puede consumir bastante memoria en proyectos largos. La vista previa usa menos píxeles en equipos modestos; 720p/30 FPS es una configuración recomendada para equipos de pocos recursos.
+- La salida MP4 verificada requiere desplegar el backend con FFmpeg y ffprobe. El navegador por sí solo no garantiza AAC en todos los equipos.
+- No existe garantía de invulnerabilidad. Para producción hacen falta autenticación, cuotas persistentes, anti-bot, supervisión de costes, TLS, backups y protección de repositorio.

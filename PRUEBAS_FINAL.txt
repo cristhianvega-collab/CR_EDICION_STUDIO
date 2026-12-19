@@ -1,0 +1,33 @@
+CR_EDICIÒN STUDIO 7.0.0 — INFORME DE VALIDACIÓN
+================================================
+Fecha de compilación: 19-12-2026
+Alcance: validación estática, pruebas de humo de API, conversión multimedia y pruebas locales del proxy. Este informe no certifica todos los navegadores, plataformas ni despliegues productivos.
+
+VALIDACIONES COMPLETADAS
+- Estructura, versión 7.0.0, recursos, rutas, PWA, IDs, privacidad, configuración de API, consentimiento y sintaxis JavaScript inline: correctos mediante scripts/validate_release.py.
+- Auditoría estática de gestión de secretos, IA desactivada por defecto, allowlists, límites, cabeceras, contenedores y archivos expuestos: correcta mediante scripts/security_audit.py.
+- Sintaxis de server/server.js y service-worker.js con Node.js: correcta.
+- Archivos YAML de GitHub Actions, Dependabot y docker-compose.yml: parseados correctamente.
+- Backend: /api/health, CORS autorizado, OPTIONS 204, origen no autorizado rechazado, método inválido rechazado e IA desactivada por defecto: correctos.
+- Proveedor simulado de OpenAI: plan de edición estructurado a partir de instrucciones, validación de clips y parámetros, análisis de fotogramas y transcripción: correctos en prueba de integración. No es una llamada facturable a la API real.
+- FFmpeg y ffprobe reales: el archivo de prueba se convirtió a MP4 con video H.264 y audio AAC. También se verificó la creación de una pista AAC silenciosa cuando el origen no tenía audio.
+- Conversión: límites de entrada, salida, duración, número de trabajos y timeout de ffprobe implementados.
+- Nginx + API: configuración validada y prueba de integración local completada. La página responde 200 con CSP; /api/health se proxifica correctamente; /server/server.js, /.env, /scripts/test_backend_smoke.py, /README.md y /.github/workflows/deploy-pages.yml responden 404.
+- La imagen web Docker contiene una lista explícita de archivos públicos, no monta el repositorio completo y usa Nginx no privilegiado.
+
+NO VERIFICADO / PENDIENTE
+- No se ejecutó `docker compose build` ni `docker compose up`: Docker/Podman no está instalado en este entorno. Los archivos se validaron estáticamente y Nginx se probó fuera de Docker.
+- No se configuró OPENAI_API_KEY ni AI_ENABLED=true. La API real del proveedor, sus costes, permisos y límites aún deben probarse en un entorno del propietario. Las rutas IA se ensayaron con un proveedor simulado.
+- No se completó una prueba de navegador extremo a extremo de la UI nueva conectada a una API remota porque el entorno aislado no ofrece un Chromium ejecutable y bloqueó navegación/red simulada en pruebas anteriores. Se verificó sintaxis y API por separado.
+- El nuevo flujo OPFS/File System Access de escritura progresiva se validó por sintaxis y revisión estática, pero no se ejercitó en un navegador real en esta compilación; debe probarse en Chrome/Edge con proyectos cortos y largos antes de anunciarlo como compatible.
+- No se verificó en Edge, Firefox, Safari, Android o iOS reales.
+- No se midió uso de RAM/CPU con proyectos largos y distintos equipos. La exportación sigue renderizando en tiempo real. Se añadió escritura progresiva con OPFS y guardado directo a disco en navegadores compatibles; el fallback tradicional sigue acumulando fragmentos en memoria. No se completó un ensayo de carga con archivos de duración máxima.
+- No se probó un catálogo amplio de cámaras, contenedores, códecs, VFR, HDR, vídeos corruptos ni archivos próximos a los límites máximos.
+- El análisis semántico muestrea hasta ocho fotogramas, por lo que no representa una revisión completa de cada escena ni del audio.
+- La transcripción devuelve texto sin marcas de tiempo por palabra; subtítulos sincronizados, diarización avanzada y traducción automática no están integrados.
+- La memoria es local, basada en preferencias aceptadas y recuperación de ejemplos; no realiza fine-tuning ni aprendizaje global del modelo.
+- No se desplegó la infraestructura pública de API con autenticación por usuario, CAPTCHA, cuotas persistentes, monitor de gasto, alertas, copias de seguridad ni pruebas de penetración.
+- No se creó ni publicó el repositorio GitHub, no se ejecutaron los workflows en GitHub y no existe todavía una URL pública activa.
+
+INTERPRETACIÓN
+La compilación 7.0.0 es una candidata de desarrollo avanzada con backend opcional, protecciones iniciales y conversión H.264 + AAC probada con FFmpeg. No debe anunciarse como servicio IA público plenamente operativo ni como versión certificada para todos los dispositivos hasta completar los puntos pendientes.

@@ -1,0 +1,42 @@
+CR_EDICIÒN STUDIO 7.0.0 — GUÍA DEL PAQUETE DE PUBLICACIÓN
+=======================================================
+
+QUÉ INCLUYE
+- index.html: aplicación completa; bienvenida, editor y copiloto en un solo documento.
+- editor.html y portal.html: accesos compatibles que redirigen a index.html.
+- assets/ e icons/: identidad visual e iconos.
+- manifest.webmanifest y service-worker.js: instalación PWA y caché cuando se publica en HTTPS.
+- version.json: versión y metadatos; las URL se completan al preparar el sitio.
+- server/: API opcional para IA, análisis de escenas, transcripción y conversión MP4 H.264 + AAC.
+- docker-compose.yml y Dockerfiles: despliegue separado de la aplicación web y la API.
+- scripts/: validación, auditoría estática, pruebas de API y preparación de paquetes.
+- .github/: validación, CodeQL, Dependabot, despliegue de Pages y Releases.
+- SECURITY.md, PLAN_IA_REAL.md y PRIVACIDAD_Y_LIMITES.txt: seguridad, IA y tratamiento de datos.
+
+USO EN WINDOWS
+1. Extrae el ZIP completo; no abras el HTML desde la vista previa del ZIP.
+2. Entra en la carpeta extraída.
+3. Haz doble clic en ABRIR_CR_EDICION.bat o abre index.html con Chrome o Edge.
+4. En la bienvenida, pulsa Entrar al editor.
+
+REQUISITOS
+- Windows 10/11 con Chrome o Edge actualizado es el entorno de escritorio recomendado.
+- El modo local no requiere Python, FFmpeg, cuenta ni servicio remoto.
+- La IA generativa y el análisis visual remoto necesitan el backend, una clave de proveedor guardada como secreto de servidor y consentimiento expreso.
+- La conversión de entrega MP4 H.264 + AAC requiere el backend con FFmpeg y ffprobe. Sin backend se usa lo que soporte el navegador y puede ser WebM.
+- Docker Compose v2 es la ruta de instalación recomendada para el backend.
+
+PRIVACIDAD Y MEMORIA
+- La edición local se procesa en el navegador. Los medios originales no se cargan al servidor durante la edición normal.
+- Al analizar escenas se envían hasta ocho fotogramas reducidos. Al transcribir se envía el archivo elegido. Para convertir MP4 se envía el archivo final renderizado. Estas acciones requieren consentimiento en la interfaz.
+- La memoria de preferencias aprobadas se guarda solo en el navegador. No reentrena el modelo ni se sincroniza entre dispositivos.
+- Los proyectos JSON guardan estructura y referencias; conserva los archivos multimedia originales y vuelve a vincularlos al cambiar de equipo.
+
+LÍMITES CONOCIDOS
+- El análisis visual es muestreado y experimental; no procesa cada fotograma ni toda la banda sonora.
+- La transcripción entrega texto sin marcas temporales por palabra; la generación de subtítulos sincronizados aún no está incluida.
+- El render del navegador funciona en tiempo real y acumula fragmentos para formar el archivo. En proyectos muy largos puede consumir memoria y espacio. Para equipos modestos utiliza 720p/30 FPS y divide proyectos grandes.
+- Los límites, la autenticación, las cuotas y la seguridad de producción deben configurarse en el servicio que aloje la API. No existe software invulnerable.
+
+PUBLICACIÓN
+GitHub Pages puede publicar el frontend, pero no ejecuta Node.js, la IA ni FFmpeg. Consulta PUBLICAR_EN_GITHUB_PAGES.txt e INSTALAR_BACKEND.txt. No publiques .env, claves, archivos personales ni material de prueba.

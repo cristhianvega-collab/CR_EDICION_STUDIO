@@ -1,0 +1,36 @@
+CR_EDICIÒN Studio 7.0.0 — backend local / producción
+
+REQUISITOS
+- Docker Desktop/Engine + Docker Compose v2.
+- Clave de API del modelo, alojada como secreto en el servidor.
+- Dominio HTTPS y proxy TLS antes de abrir el backend al público.
+
+PASOS LOCALES
+1. Duplica .env.example con el nombre .env.
+2. Edita .env: OPENAI_API_KEY=..., APP_PUBLIC_ORIGIN=http://localhost:8080, ALLOWED_ORIGINS=http://localhost:8080,http://127.0.0.1:8080.
+3. Deja AI_ENABLED=false durante la prueba inicial.
+4. Ejecuta: docker compose up --build -d
+5. Abre http://localhost:8080 y entra en Copiloto.
+6. Pulsa Comprobar conexión. MP4 debe mostrar FFmpeg disponible.
+7. Prueba la conversión marcando el consentimiento solo para un video de prueba.
+8. Cuando revises cuotas, costes, autenticación y TLS, cambia AI_ENABLED=true y reinicia el servicio: docker compose up -d.
+
+IA REAL
+- Modelo inicial: gpt-6-luna. Puedes cambiar OPENAI_MODEL en el servidor.
+- Nunca guardes la clave en el repositorio ni en GitHub Pages.
+- La IA convierte prompts en JSON estructurado; las acciones se validan y el usuario confirma el plan.
+- La visión recibe hasta 8 fotogramas reducidos; no analiza todos los frames ni comprende el audio por sí sola.
+- La transcripción transmite el archivo seleccionado (máximo 24 MiB) y devuelve texto sin tiempos de palabra.
+- La memoria guarda ejemplos aceptados en el navegador, no reentrena pesos del modelo.
+
+MP4
+- El navegador renderiza la composición a su velocidad normal. Después el usuario puede enviar el archivo final al backend.
+- FFmpeg genera H.264 High, yuv420p, AAC-LC, 48 kHz, faststart. Si el video no tiene audio añade AAC silencioso para mantener la salida estándar.
+- ffprobe verifica codecs y duración antes de responder.
+- Límite predeterminado: 512 MB, 2 horas, 2 conversiones concurrentes. Ajusta memoria, disco y tiempos en .env.
+
+PUBLICACIÓN
+GitHub Pages solo aloja el frontend. Despliega el stack Docker en otro servicio con HTTPS, o sirve frontend + /api desde el mismo origen. Configura ALLOWED_ORIGINS con el origen exacto. En el panel de IA introduce /api para el backend del mismo origen o https://api.tudominio.example/api para el servicio separado.
+
+ANTES DE ABRIR AL PÚBLICO
+Configura autenticación por usuario, CAPTCHA/anti-bot, cuotas persistentes, alertas de consumo, límites globales adecuados, backups, logging sin contenido privado, HSTS en el proxy TLS, y protección de main. Los límites en memoria actuales no sustituyen un sistema multiusuario de producción.

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aviso de privacidad de CR_EDICIÒN Studio 7.0.0.">
+  <meta name="referrer" content="no-referrer">
+  <title>Aviso de privacidad · CR_EDICIÒN Studio</title>
+  <style>body{margin:0;background:#0b121b;color:#e8eef5;font:15px/1.65 system-ui,Segoe UI,Arial,sans-serif}.wrap{max-width:820px;margin:0 auto;padding:38px 22px 70px}h1{font-size:30px;line-height:1.2}h2{margin-top:28px;font-size:19px;color:#b9daf5}.tag{display:inline-block;padding:5px 10px;border:1px solid #456078;border-radius:20px;color:#b9daf5;font-size:12px}p,li{color:#c5d0dc}.notice{padding:14px;background:#182b3d;border-left:3px solid #6db5ee;border-radius:8px}a{color:#8dcaff}</style>
+</head>
+<body><main class="wrap">
+  <span class="tag">CR_EDICIÒN Studio 7.0.0</span>
+  <h1>Aviso de privacidad y tratamiento de datos</h1>
+  <p>Este aviso describe el comportamiento de CR_EDICIÒN Studio 7.0.0. La aplicación mantiene un modo local y ofrece servicios remotos opcionales. El administrador del backend debe completar este aviso con su identidad, dirección de contacto, jurisdicción y condiciones antes de ofrecer el servicio al público.</p>
+  <h2>1. Edición local</h2>
+  <p>Los videos, imágenes y audios importados se procesan en el navegador para previsualizar, editar y crear una exportación local. Los proyectos descargados contienen la estructura de edición y referencias de los medios; guarda tus archivos originales por separado. La aplicación no sube los medios por el mero hecho de importarlos.</p>
+  <h2>2. Copiloto IA remoto</h2>
+  <p>La IA remota está desactivada por defecto en el backend de referencia. Si el administrador la activa, debes marcar la casilla de consentimiento y realizar una acción explícita. Al pedir un plan de edición, el servidor recibe tu instrucción, un resumen de clips y ajustes técnicos y, si existen, hasta cinco preferencias locales que hayas aceptado o aplicado. La clave del proveedor permanece en el servidor. Las solicitudes a Responses se envían con <code>store:false</code>.</p>
+  <h2>3. Análisis visual de escenas</h2>
+  <p>Al pulsar analizar escenas, el navegador extrae como máximo ocho fotogramas reducidos de la línea de tiempo (480 × 270) y los envía al backend configurado. No envía automáticamente el video entero para este análisis. El análisis puede equivocarse y solo representa los instantes muestreados; no describe todo el contenido ni escucha el audio.</p>
+  <h2>4. Transcripción</h2>
+  <p>Al pulsar transcribir, el archivo original seleccionado se envía al backend y desde allí al proveedor de transcripción. El límite de esta versión es 24 MiB. El resultado es texto sin sincronización exacta palabra por palabra; no se deben presentar esos datos como subtítulos temporizados.</p>
+  <h2>5. Conversión de exportación a MP4</h2>
+  <p>La exportación normal se crea en el navegador. Si marcas la casilla específica de conversión, el archivo final renderizado se envía al backend configurado para convertirlo a H.264 + AAC. El servidor lo procesa en un directorio temporal y lo elimina al terminar o fallar la petición. No se envían los originales por separado por esta acción.</p>
+  <h2>6. Memoria y almacenamiento local</h2>
+  <p>Las preferencias aceptadas o aplicadas se guardan en el almacenamiento local del navegador para personalizar solicitudes futuras mediante recuperación de ejemplos similares. No reentrenan el modelo base ni se sincronizan entre dispositivos. Puedes borrarlas desde el panel Copiloto con el botón «Borrar memoria IA» o limpiar los datos del sitio en tu navegador.</p>
+  <h2>7. Proveedor externo</h2>
+  <p>Cuando se activa IA o transcripción, los datos seleccionados viajan a los servicios del proveedor configurado, que puede aplicar sus propias políticas de tratamiento, seguridad y retención. Consulta las condiciones y políticas actuales del proveedor y no envíes contenido confidencial o de terceros sin autorización. El parámetro <code>store:false</code> evita el almacenamiento de respuestas de la API cuando aplica, pero no sustituye la revisión de las políticas del proveedor.</p>
+  <h2>8. Seguridad y límites</h2>
+  <p>El backend de referencia incorpora validación de origen, límites de solicitudes, tamaño y duración, cuotas diarias en memoria, contenedores restringidos y validación de planes. Esos controles reducen riesgos, pero no garantizan invulnerabilidad. Antes de abrir el backend al público deben añadirse autenticación por usuario, CAPTCHA/anti-bot, cuotas persistentes, medición de costes, alertas, TLS, backups y gestión de incidentes.</p>
+  <p class="notice">Si no activas la casilla y no pulsas una función remota, el copiloto local sigue disponible y tus medios se mantienen en el dispositivo. El administrador debe mantener este aviso actualizado si incorpora cuentas, pagos, analítica, almacenamiento remoto u otros proveedores.</p>
+  <p><a href="./index.html#inicio">Volver a CR_EDICIÒN Studio</a></p>
+</main></body></html>

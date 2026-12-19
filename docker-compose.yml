@@ -1,0 +1,62 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    restart: unless-stopped
+    environment:
+      API_PORT: 3000
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      AI_ENABLED: ${AI_ENABLED:-false}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-6-luna}
+      TRANSCRIBE_MODEL: ${TRANSCRIBE_MODEL:-gpt-transcribe}
+      APP_PUBLIC_ORIGIN: ${APP_PUBLIC_ORIGIN:-http://localhost:8080}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:8080}
+      TRUST_PROXY: ${TRUST_PROXY:-true}
+      MAX_AUDIO_BYTES: ${MAX_AUDIO_BYTES:-24000000}
+      MAX_EXPORT_BYTES: ${MAX_EXPORT_BYTES:-536870912}
+      MAX_EXPORT_OUTPUT_BYTES: ${MAX_EXPORT_OUTPUT_BYTES:-1073741824}
+      MAX_EXPORT_SECONDS: ${MAX_EXPORT_SECONDS:-7200}
+      MAX_EXPORT_CONCURRENCY: ${MAX_EXPORT_CONCURRENCY:-1}
+      PROBE_TIMEOUT_MS: ${PROBE_TIMEOUT_MS:-30000}
+      FFMPEG_THREADS: ${FFMPEG_THREADS:-2}
+      FFMPEG_PRESET: ${FFMPEG_PRESET:-veryfast}
+      FFMPEG_CRF: ${FFMPEG_CRF:-21}
+      FFMPEG_AUDIO_BITRATE: ${FFMPEG_AUDIO_BITRATE:-192k}
+      REQUEST_TIMEOUT_MS: ${REQUEST_TIMEOUT_MS:-120000}
+      EXPORT_TIMEOUT_MS: ${EXPORT_TIMEOUT_MS:-600000}
+    expose:
+      - "3000"
+    read_only: true
+    tmpfs:
+      - /tmp:size=2g,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 128
+    mem_limit: 3g
+    cpus: 2.0
+
+  web:
+    build:
+      context: .
+      dockerfile: server/Dockerfile.web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 64
+    mem_limit: 256m
+    cpus: 0.5
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx:size=64m
+      - /var/run:size=16m
+      - /tmp:size=16m

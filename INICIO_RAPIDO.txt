@@ -1,0 +1,24 @@
+CR_EDICIÒN STUDIO 7.0.0 — INICIO RÁPIDO
+
+MODO LOCAL
+1. Extrae el ZIP.
+2. Abre index.html con Chrome o Edge.
+3. Importa imágenes, videos y audio.
+4. Pulsa Añadir para colocarlos en la línea de tiempo y edita.
+5. El copiloto local funciona sin conexión.
+6. Guarda el proyecto JSON y conserva los medios originales.
+
+IA GENERATIVA OPCIONAL
+- Requiere el backend Node/Docker y una clave que el administrador configure como secreto del servidor.
+- La IA está apagada por defecto. Revisa INSTALAR_BACKEND.txt.
+- En el panel Copiloto activa consentimiento y pulsa Comprobar conexión. Escribe una instrucción natural, revisa el plan y pulsa Revisar y aplicar plan.
+- Analizar escenas manda hasta 8 fotogramas reducidos. Transcribir envía el archivo original elegido (máximo 24 MiB).
+- La memoria local solo guarda planes aceptados/aplicados; el botón Borrar memoria IA elimina esas preferencias.
+
+EXPORTACIÓN
+- El render se hace en tiempo real en el navegador. En navegadores compatibles se guardan fragmentos progresivamente en almacenamiento privado y puede solicitarse destino directo a disco. Para equipos modestos elige 720p y 30 FPS.
+- Para obtener H.264 + AAC verificado, instala el backend con FFmpeg y marca la casilla de conversión en Exportar.
+- El envío del archivo final requiere consentimiento explícito.
+
+PUBLICACIÓN
+GitHub Pages sirve la interfaz, no el backend. La IA y la conversión requieren un servicio HTTPS que ejecute Docker/Node y FFmpeg. No pongas nunca la clave API en la web.

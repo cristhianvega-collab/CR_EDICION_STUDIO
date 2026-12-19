@@ -1,0 +1,23 @@
+{
+  "app": "CR_EDICIÒN",
+  "version": "7.0.0",
+  "build": "2026.12.19-ai-backend-and-security",
+  "releaseDate": "2026-12-19",
+  "channel": "stable-candidate",
+  "downloadUrl": "",
+  "siteUrl": "",
+  "repositoryUrl": "",
+  "appUrl": "./index.html#media",
+  "portalUrl": "./index.html#inicio",
+  "notes": [
+    "CR Copiloto ahora puede conectarse de forma opcional a un modelo real mediante un backend privado; las claves nunca se exponen en el navegador.",
+    "Edición por instrucciones en lenguaje natural: el modelo prepara un plan estructurado de cambios, clips, títulos, formato y mezcla; la persona revisa y confirma antes de aplicarlo.",
+    "Análisis semántico de escenas con hasta ocho fotogramas reducidos enviados solo después de activar consentimiento y pulsar analizar.",
+    "Memoria local de preferencias aprobadas con recuperación de ejemplos parecidos; no reentrena el modelo ni sube el historial automáticamente.",
+    "Transcripción de medios mediante servicio IA; en esta versión devuelve texto, sin sincronización palabra por palabra.",
+    "Conversión opcional del archivo final a MP4 H.264 + AAC con FFmpeg, incluyendo pista AAC silenciosa cuando el original no contiene audio, y verificación con ffprobe.",
+    "Vista previa adaptativa con resolución interna reducida en equipos modestos; al exportar se restaura la resolución configurada.",
+    "Backend con validación de origen, límites de uso, límites de tamaño y duración, separación de secretos, contenedores reforzados, CSP, CodeQL y Dependabot.",
+    "Exportación progresiva en navegadores compatibles: escritura de fragmentos en OPFS y guardado directo a disco cuando File System Access está disponible; fallback tradicional donde no existe soporte."
+  ]
+}

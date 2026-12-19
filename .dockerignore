@@ -1,0 +1,17 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+node_modules
+__pycache__
+*.pyc
+*.zip
+site
+*.log
+*.mp4
+*.webm
+*.mov
+*.mkv
+*.m4v
+.DS_Store

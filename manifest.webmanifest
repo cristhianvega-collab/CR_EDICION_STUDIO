@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "CR_EDICIÒN Studio 7.0.0 — Tu estudio creativo",
+  "short_name": "CR EDICIÓN",
+  "description": "Editor audiovisual web con copiloto IA opcional, análisis visual de escenas, edición multipista y exportación.",
+  "lang": "es",
+  "start_url": "./index.html#inicio",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071019",
+  "theme_color": "#071019",
+  "orientation": "any",
+  "categories": [
+    "video",
+    "photo",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
