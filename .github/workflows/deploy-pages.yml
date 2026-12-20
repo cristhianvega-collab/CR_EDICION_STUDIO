@@ -28,7 +28,7 @@ jobs:
         run: python scripts/prepare_site.py --repo "${GITHUB_REPOSITORY}" --output site
       - name: Configurar Pages
         uses: actions/configure-pages@v5
-      - name: Cargar artefacto de Pages
+     - name: Cargar artefacto de Pages
         uses: actions/upload-pages-artifact@v4
         with:
           path: site
