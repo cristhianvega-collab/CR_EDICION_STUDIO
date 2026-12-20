@@ -27,7 +27,7 @@ jobs:
       - name: Preparar sitio público
         run: python scripts/prepare_site.py --repo "${GITHUB_REPOSITORY}" --output site
       - name: Configurar Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Cargar artefacto de Pages
         uses: actions/upload-pages-artifact@v4
         with:
