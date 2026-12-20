@@ -1,0 +1,19 @@
+FROM nginxinc/nginx-unprivileged:stable-alpine
+
+# Publish only the browser application. Never mount the source repository,
+# backend code, workflows, local environment files, or developer scripts.
+COPY --chown=101:101 index.html /usr/share/nginx/html/index.html
+COPY --chown=101:101 editor.html /usr/share/nginx/html/editor.html
+COPY --chown=101:101 portal.html /usr/share/nginx/html/portal.html
+COPY --chown=101:101 manifest.webmanifest /usr/share/nginx/html/manifest.webmanifest
+COPY --chown=101:101 service-worker.js /usr/share/nginx/html/service-worker.js
+COPY --chown=101:101 version.json /usr/share/nginx/html/version.json
+COPY --chown=101:101 privacidad.html /usr/share/nginx/html/privacidad.html
+COPY --chown=101:101 INICIO_RAPIDO.txt /usr/share/nginx/html/INICIO_RAPIDO.txt
+COPY --chown=101:101 ABRIR_CR_EDICION.bat /usr/share/nginx/html/ABRIR_CR_EDICION.bat
+COPY --chown=101:101 ABRIR_EDITOR.bat /usr/share/nginx/html/ABRIR_EDITOR.bat
+COPY --chown=101:101 icons/ /usr/share/nginx/html/icons/
+COPY --chown=101:101 assets/ /usr/share/nginx/html/assets/
+COPY --chown=101:101 server/nginx.conf /etc/nginx/conf.d/default.conf
+
+EXPOSE 8080

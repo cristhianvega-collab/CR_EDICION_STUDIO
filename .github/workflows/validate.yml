@@ -1,0 +1,24 @@
+name: Validar CR_EDICIÒN
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@v7
+      - name: Preparar Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Validar aplicación y archivos
+        run: python scripts/validate_release.py
+      - name: Auditar controles de seguridad
+        run: python scripts/security_audit.py
+      - name: Probar API local y conversión H.264/AAC
+        run: python scripts/test_backend_smoke.py

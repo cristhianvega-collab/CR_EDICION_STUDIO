@@ -1,0 +1,30 @@
+name: Crear descarga oficial
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@v7
+      - name: Preparar Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Validar archivos antes de publicar
+        run: |
+          python scripts/validate_release.py
+          python scripts/security_audit.py
+          python scripts/test_backend_smoke.py
+      - name: Preparar sitio para descarga
+        run: python scripts/prepare_site.py --repo "${GITHUB_REPOSITORY}" --output site
+      - name: Crear ZIP descargable
+        run: python scripts/create_release_zip.py --site site --output CR_EDICION_STUDIO.zip
+      - name: Publicar Release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: CR_EDICION_STUDIO.zip
+          generate_release_notes: true

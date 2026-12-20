@@ -1,0 +1,24 @@
+name: Reportar un error
+description: Reporta un fallo reproducible sin adjuntar archivos personales.
+title: "[Error]: "
+labels: [bug]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: ¿Qué ocurrió?
+      description: Describe el resultado esperado y el obtenido.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión y navegador
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+    validations:
+      required: true
